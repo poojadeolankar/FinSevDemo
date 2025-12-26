@@ -1,0 +1,252 @@
+version: 2
+
+# ============================================================================
+# DEPENDABOT CONFIGURATION
+# ============================================================================
+# 
+# Dependabot automatically:
+# 1. Checks for vulnerable dependencies
+# 2. Creates pull requests with security updates
+# 3. Enables automated patching of known vulnerabilities
+#
+# Documentation: https://docs.github.com/en/code-security/dependabot
+#
+# ============================================================================
+
+updates:
+  # ══════════════════════════════════════════════════════════════════════════
+  # NPM DEPENDENCY UPDATES
+  # ══════════════════════════════════════════════════════════════════════════
+  - package-ecosystem: "npm"
+    directory: "/api"  # Location of package.json
+    
+    schedule:
+      # Check for updates weekly on Monday at 2 AM UTC
+      interval: "weekly"
+      day: "monday"
+      time: "02:00"
+      timezone: "UTC"
+    
+    # ────────────────────────────────────────────────────────────────────────
+    # VERSION UPDATE STRATEGY
+    # ────────────────────────────────────────────────────────────────────────
+    
+    # Allow updates to all versions (major, minor, patch)
+    # Options: "auto", "lockfile-only", "off"
+    versioning-strategy: "auto"
+    
+    # ────────────────────────────────────────────────────────────────────────
+    # PULL REQUEST SETTINGS
+    # ────────────────────────────────────────────────────────────────────────
+    
+    # Open pull requests for security updates and dependency updates
+    pull-request-branch-name:
+      separator: "/"
+      prefix: "dependabot"
+    
+    # Number of open pull requests to limit (prevents overwhelming)
+    open-pull-requests-limit: 10
+    
+    # Labels to apply to pull requests
+    labels:
+      - "dependencies"
+      - "security"
+    
+    # Reviewers for pull requests
+    reviewers:
+      - "podeolankar"  # Change to your GitHub username
+    
+    # Milestone for pull requests
+    milestone: 1
+    
+    # ────────────────────────────────────────────────────────────────────────
+    # COMMIT MESSAGE SETTINGS
+    # ────────────────────────────────────────────────────────────────────────
+    
+    # Prefix for commit messages
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+    
+    # ────────────────────────────────────────────────────────────────────────
+    # SECURITY SETTINGS
+    # ────────────────────────────────────────────────────────────────────────
+    
+    # Only allow security updates (set to true to only get security patches)
+    # Leave as false to get all updates
+    security-updates-only: false
+    
+    # ────────────────────────────────────────────────────────────────────────
+    # GROUPING SETTINGS (Combine multiple updates in single PR)
+    # ────────────────────────────────────────────────────────────────────────
+    
+    groups:
+      # Group all security updates together
+      security-updates:
+        dependency-type: "production"
+        update-types:
+          - "patch"
+          - "minor"
+        security-updates-only: true
+      
+      # Group development dependencies separately
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "patch"
+          - "minor"
+          - "major"
+
+  # ══════════════════════════════════════════════════════════════════════════
+  # GITHUB ACTIONS UPDATES
+  # ══════════════════════════════════════════════════════════════════════════
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "02:00"
+      timezone: "UTC"
+    
+    # Group all action updates
+    groups:
+      actions:
+        patterns:
+          - "actions/*"
+    
+    labels:
+      - "dependencies"
+      - "github-actions"
+    
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+
+  # ══════════════════════════════════════════════════════════════════════════
+  # DOCKER IMAGE UPDATES (if using Docker)
+  # ══════════════════════════════════════════════════════════════════════════
+  # Uncomment if using Docker containers
+  # - package-ecosystem: "docker"
+  #   directory: "/"
+  #   
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #     time: "02:00"
+  #   
+  #   labels:
+  #     - "dependencies"
+  #     - "docker"
+
+# ============================================================================
+# VULNERABILITY ALERT SETTINGS
+# ============================================================================
+#
+# GitHub automatically alerts about security vulnerabilities in:
+# - Direct dependencies (package.json)
+# - Transitive dependencies (dependencies of dependencies)
+# - Development dependencies
+#
+# Alert destinations:
+# - Pull requests (automatic patches)
+# - Security tab → Dependabot alerts
+# - Email notifications (if enabled)
+#
+# ============================================================================
+
+# ============================================================================
+# ENABLING ADDITIONAL SECURITY FEATURES
+# ============================================================================
+#
+# Go to Repository Settings → Security & analysis:
+#
+# 1. Code scanning (CodeQL)
+#    - Automatically scans code for vulnerabilities
+#    - Creates pull requests with fixes
+#
+# 2. Dependabot security updates
+#    - Alerts on vulnerable dependencies
+#    - Creates automated pull requests
+#
+# 3. Dependabot version updates (this file)
+#    - Updates dependencies to latest versions
+#    - Follows npm semver
+#
+# 4. Secret scanning
+#    - Detects exposed secrets
+#    - Alerts repository admins
+#
+# 5. Branch protection rules
+#    - Require status checks to pass
+#    - Require code review
+#    - Dismiss stale reviews
+#
+# ============================================================================
+
+# ============================================================================
+# TESTING SECURITY UPDATES
+# ============================================================================
+#
+# When Dependabot creates a PR:
+#
+# 1. Automated tests run via GitHub Actions
+# 2. Check test results in PR
+# 3. Review changes in "Files changed" tab
+# 4. Check compatibility with current code
+# 5. Merge if all tests pass
+# 6. If tests fail:
+#    - Review breaking changes
+#    - Update code if necessary
+#    - Request maintainer help if needed
+#
+# ============================================================================
+
+# ============================================================================
+# BEST PRACTICES
+# ============================================================================
+#
+# 1. REVIEW REGULARLY
+#    - Check Dependabot PRs weekly
+#    - Merge security updates immediately
+#    - Schedule routine updates
+#
+# 2. TEST THOROUGHLY
+#    - Run full test suite before merge
+#    - Test in development environment
+#    - Check for breaking changes
+#
+# 3. MONITOR ALERTS
+#    - Watch Security → Dependabot alerts
+#    - Address critical vulnerabilities quickly
+#    - Track vulnerability remediation
+#
+# 4. UPDATE FREQUENTLY
+#    - Don't fall too far behind on versions
+#    - Stay within 2 major versions
+#    - Plan major upgrades ahead
+#
+# 5. AUTOMATE PATCHING
+#    - Enable auto-merge for minor/patch
+#    - Test thoroughly before auto-merge
+#    - Keep manual review for major updates
+#
+# ============================================================================
+
+# ============================================================================
+# MONITORING VULNERABLE DEPENDENCIES
+# ============================================================================
+#
+# Known vulnerable packages (example):
+# - express < 4.17.1 (XSS vulnerability)
+# - lodash < 4.7.11 (Prototype pollution)
+# - moment < 2.29.4 (Regular expression DoS)
+#
+# Dependabot will:
+# 1. Scan package.json for known vulnerabilities
+# 2. Create alerts if vulnerabilities found
+# 3. Generate patches/PRs with fixed versions
+# 4. Monitor for new vulnerabilities continuously
+#
+# ============================================================================

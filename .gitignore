@@ -74,6 +74,9 @@ dist-ssr/
 /playwright-report/
 /blob-report
 /playwright/.cache/
+/tests/reports/
+/tests/test-results/
+/tests/.playwright/
 
 # Production build
 /build
