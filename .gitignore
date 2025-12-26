@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.example (except for reference)
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+.playwright/
+
+# Database
+*.sql.bak
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# IDE specific
+.vscode/
+.idea/
+*.iml
+
+# Package manager lockfiles (optional - remove if you want to commit them)
+# package-lock.json
+# yarn.lock
+
+# Misc
+.cache/
+.turbo/
+dist-ssr/
+*.tsbuildinfo
+
+# Playwright & Testing
+/test-results/
+/playwright-report/
+/blob-report
+/playwright/.cache/
+
+# Production build
+/build
+/out
