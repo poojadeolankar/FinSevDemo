@@ -1,0 +1,33 @@
+{
+  "name": "finsevdemo",
+  "version": "1.0.0",
+  "description": "FinSevDemo - Comprehensive Digital Platform for Financial Services",
+  "private": true,
+  "scripts": {
+    "web:dev": "serve ./web -l 5500",
+    "api:dev": "node ./api/server.js",
+    "dev": "npm-run-all -p web:dev api:dev",
+    "web:build": "echo 'No build step needed for static site'",
+    "api:start": "npm run api:dev",
+    "db:init": "mysql -u root -p < db/migrations/001_init.sql",
+    "db:migrate": "echo 'Run each migration file manually or use your migration tool'"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5",
+    "serve": "^14.2.5"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "keywords": [
+    "financial-services",
+    "investments",
+    "platform",
+    "full-stack",
+    "express",
+    "mysql"
+  ],
+  "author": "FinSevDemo Team",
+  "license": "MIT"
+}
